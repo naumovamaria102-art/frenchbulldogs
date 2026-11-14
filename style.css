@@ -91,7 +91,7 @@ nav a:hover { color: var(--color-accent-dark); text-decoration: underline; text-
 .menu-toggle { display: none; }
 
 .hero { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; column-gap: var(--space-lg); row-gap: var(--space-lg); max-inline-size: var(--content-width); min-block-size: min(44rem, calc(100dvh - var(--nav-height))); margin-inline: auto; padding: var(--space-2xl) var(--gutter) var(--space-xl); }
-.hero-copy { position: relative; z-index: var(--z-raised); grid-column: 1 / span 6; align-self: center; max-inline-size: 35rem; padding: var(--space-xl); background: var(--color-paper); }
+.hero-copy { position: relative; z-index: var(--z-raised); grid-column: 1 / span 6; grid-row: 1; align-self: center; max-inline-size: 35rem; padding: var(--space-xl); background: var(--color-paper); }
 .hero-copy > p { max-inline-size: 33ch; margin-block-start: var(--space-lg); font-size: var(--text-lede); }
 .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.125rem; padding-inline: var(--space-lg); border: 1px solid var(--color-ink); cursor: pointer; font-size: var(--text-body); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .button-primary { margin-block-start: var(--space-xl); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
