@@ -142,15 +142,15 @@ figcaption { margin-block-start: var(--space-xs); color: var(--color-ink-soft); 
 .map-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: end; }
 .map-copy > p { margin-block-start: 0; }
 .map-stage { position: relative; aspect-ratio: 1200 / 620; margin-block-start: var(--space-3xl); overflow: hidden; border: 1px solid var(--color-ink); background: var(--color-dark); }
-.russia-map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; filter: invert(62%) sepia(16%) saturate(900%) hue-rotate(161deg) brightness(89%) contrast(90%); opacity: 0.9; }
-.map-route { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.russia-map { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; filter: invert(62%) sepia(16%) saturate(900%) hue-rotate(161deg) brightness(89%) contrast(90%); opacity: 0.9; pointer-events: none; }
+.map-route { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
 .map-route path { fill: none; stroke: var(--color-signal); stroke-dasharray: 11 15; stroke-linecap: square; stroke-width: 4; }
 .train-marker { fill: var(--color-signal-ink); stroke: var(--color-signal); stroke-width: 3; }
-.map-points, .map-clusters { position: absolute; inset: 0; }
-.graduate-point, .map-cluster { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); display: grid; place-items: center; inline-size: 1.2rem; block-size: 1.2rem; padding: 0; border: var(--space-3xs) solid var(--color-signal-ink); border-radius: 50%; background: var(--color-map-dot); box-shadow: 0 0 0 var(--space-2xs) var(--color-signal); color: var(--color-ink); cursor: pointer; transform: translate(-50%, -50%); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.map-points, .map-clusters { position: absolute; z-index: var(--z-raised); inset: 0; pointer-events: none; }
+.graduate-point, .map-cluster { position: absolute; inset-inline-start: var(--x); inset-block-start: var(--y); display: grid; place-items: center; inline-size: 1.2rem; block-size: 1.2rem; padding: 0; border: var(--space-3xs) solid var(--color-signal-ink); border-radius: 50%; background: var(--color-map-dot); box-shadow: 0 0 0 var(--space-2xs) var(--color-signal); color: var(--color-ink); cursor: pointer; pointer-events: auto; transform: translate(-50%, -50%); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .graduate-point:hover, .map-cluster:hover { background: var(--color-signal-ink); transform: translate(-50%, -50%) scale(1.25); }
 .map-cluster { display: none; inline-size: 2.1rem; block-size: 2.1rem; border-radius: var(--radius-control); font-size: var(--text-sm); font-weight: 700; }
-.map-hint { position: absolute; inset-inline-start: var(--space-lg); inset-block-end: var(--space-lg); padding: var(--space-xs) var(--space-sm); background: var(--color-light); color: var(--color-ink); font-size: var(--text-sm); }
+.map-hint { position: absolute; inset-inline-start: var(--space-lg); inset-block-end: var(--space-lg); padding: var(--space-xs) var(--space-sm); background: var(--color-light); color: var(--color-ink); font-size: var(--text-sm); pointer-events: none; }
 
 .contact-section { display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 0.72fr); gap: var(--gap-columns); max-inline-size: var(--content-width); margin: var(--space-4xl) auto; padding-inline: var(--gutter); }
 .contact-links { display: grid; align-content: start; border-block-start: 1px solid var(--color-ink); }
