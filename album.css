@@ -5,7 +5,7 @@
 @font-face{font-family:Russo;src:url(assets/fonts/RussoOne-Regular.ttf);font-display:swap}
 @font-face{font-family:Lobster;src:url(assets/fonts/Lobster-Regular.ttf);font-display:swap}
 @font-face{font-family:Prata;src:url(assets/fonts/Prata-Regular.ttf);font-display:swap}
-:root{--b-ink:#4f1934;--b-ground:#e05b90;--b-pop:#f9c9dd;--b-paper:#fff8e9;--b-btn:#572039;--b-line:#9a6781;--c-ink:#78162e;--c-ground:#fbf6e9;--c-pop:#b7cde0;--c-paper:#fffdf5;--c-btn:#8b1736;--c-line:#bd9094;--ink:#132f48;--ground:#c0e4fc;--pop:#fd97ba;--paper:#fffdf9;--btn:#132f48;--on:#fffcfa;--line:#90b6c8;--water:#c0e3ef;--rail:#80354e;--train:#c73448;--glass:#fff5da;--gold:#ffcc65;--shadow:#132e4829;--shade:#0b1528ce;--focus:#116bbf;--body:Fixel,sans-serif;--display:Russo,Fixel,sans-serif;--script:Lobster,serif;--serif:Prata,serif;--mark:var(--display);--radius:24px;--pad:clamp(20px,5.4vw,92px)}
+:root{--b-ink:#4f1934;--b-ground:#bd386e;--b-pop:#f9c9dd;--b-paper:#fff8e9;--b-btn:#572039;--b-line:#9a6781;--c-ink:#78162e;--c-ground:#fbf6e9;--c-pop:#b7cde0;--c-paper:#fffdf5;--c-btn:#8b1736;--c-line:#bd9094;--ink:#132f48;--ground:#c0e4fc;--pop:#fd97ba;--paper:#fffdf9;--btn:#132f48;--on:#fffcfa;--line:#90b6c8;--water:#c0e3ef;--rail:#80354e;--train:#c73448;--glass:#fff5da;--gold:#ffcc65;--shadow:#132e4829;--shade:#0b1528ce;--focus:#116bbf;--body:Fixel,sans-serif;--display:Russo,Fixel,sans-serif;--script:Lobster,serif;--serif:Prata,serif;--mark:var(--display);--radius:24px;--pad:clamp(20px,5.4vw,92px)}
 .b{--ink:var(--b-ink);--ground:var(--b-ground);--pop:var(--b-pop);--paper:var(--b-paper);--btn:var(--b-btn);--line:var(--b-line);--display:var(--serif);--mark:var(--script);--radius:80px}
 .c{--ink:var(--c-ink);--ground:var(--c-ground);--pop:var(--c-pop);--paper:var(--c-paper);--btn:var(--c-btn);--line:var(--c-line);--display:var(--serif);--mark:var(--serif);--radius:3px}
 *{box-sizing:border-box}
@@ -117,12 +117,22 @@ footer .contacts a{background:var(--paper);color:var(--ink)}
 .footline a:last-child{margin-left:auto}
 .atlas{background:var(--ground)}
 .b .atlas{background:var(--paper)}
+.b .map-actions button:last-child{color:var(--on)}
 .c .atlas{background:var(--ground)}
 .board{margin-top:44px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--water)}
-.pan{overflow:auto;max-height:76vh;scrollbar-color:var(--ink) var(--water);position:relative;overscroll-behavior-inline:contain}
+.pan{overflow:auto;scrollbar-color:var(--ink) var(--water);position:relative;overscroll-behavior-inline:contain}
 .pan:focus-visible{outline-offset:-4px}
 .land{width:100%;min-width:920px;position:relative;isolation:isolate;aspect-ratio:2}
-.land.large{width:140%;min-width:1260px}
+.land.large{width:140%;min-width:1100px}
+@media(max-width:1050px){
+  .land:not(.large){min-width:0}
+  .land:not(.large) .stop{width:3.9%;height:auto;aspect-ratio:1}
+  .land:not(.large) .stop:before{width:clamp(5px,.9vw,10px);height:clamp(5px,.9vw,10px);border-width:2px;box-shadow:none}
+  .land:not(.large) .stop span{display:none}
+  .land:not(.large) .named:before{background:var(--train)}
+  .land.large .stop:nth-child(6) span{right:4px}
+  .land.large .stop:nth-child(10) span{right:4px}
+}
 .country,.rail,.stations{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .country{filter:drop-shadow(0 4px 0 var(--line))}
 #track,.sleepers,.rails{fill:none;stroke:var(--rail);stroke-width:4}
@@ -143,6 +153,15 @@ footer .contacts a{background:var(--paper);color:var(--ink)}
 .stop span{position:absolute;bottom:calc(100% - 3px);border-radius:7px;white-space:nowrap;background:var(--btn);color:var(--paper);font:700 .93rem/1.2 var(--body);padding:8px 12px}
 .stop:nth-child(3) span{right:28px;bottom:20px}
 .stop:nth-child(10) span,.stop:nth-child(14) span{top:calc(100% - 2px);bottom:auto}
+.cities{display:none}
+@media(max-width:1050px){
+  .cities{display:flex;flex-wrap:wrap;justify-content:center;gap:0 12px;padding:4px 8px 12px}
+  .cities button{font-size:.95rem;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+  .cities button:hover{opacity:.79}
+  .land:not(.large) .stop{width:clamp(16px,5vw,36px)}
+  .land:not(.large) .stop:before{width:clamp(5px,.9vw,10px);height:clamp(5px,.9vw,10px)}
+  .board:has(.large) .cities{display:none}
+}
 .map-actions{background:var(--paper);border-top:1px solid var(--line);justify-content:center;gap:12px;padding:16px;flex-wrap:wrap}
 .map-actions button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:28px}
 .map-actions button:hover,.map-actions button:last-child{background:var(--btn);color:var(--paper)}
@@ -195,7 +214,9 @@ body{font-size:1.05rem}
 .a .intro{padding:0}
 .a .primary{border-width:5px;aspect-ratio:1.65}
 .a .inset{border-width:4px;width:28%;bottom:-10%}
-.a .ribbon{transform:none;height:55%;stroke-width:58}
+.a .ribbon{transform:none;height:44%;stroke-width:58}
+.a .cover-grid{padding-bottom:44px}
+.a .intro{padding-bottom:0}
 .a h1,.c h1{font-size:clamp(2rem,10.8vw,4.1rem)}
 .intro p{font-size:1.08rem;margin:16px 0 24px}
 .action{min-height:54px;font-size:1.06rem;padding:12px 24px}

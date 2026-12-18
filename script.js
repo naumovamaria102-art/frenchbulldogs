@@ -75,8 +75,12 @@ function show(items, index) {
   gallery = items;
   current = (index + gallery.length) % gallery.length;
   const item = gallery[current];
+  photo.style.visibility = 'hidden';
+  photo.onload = () => { photo.style.visibility = 'visible'; };
+  photo.onerror = () => { photo.alt = 'Не удалось загрузить фото. Откройте снимок ещё раз.'; photo.style.visibility = 'visible'; };
   photo.alt = item.name;
   photo.src = item.src || assetPrefix + 'graduates/' + item.image;
+  if (photo.complete && photo.naturalWidth) photo.style.visibility = 'visible';
   $('#name').textContent = item.name;
   $('#city').textContent = item.city || (item.src ? 'Из архива питомника' : '');
   if (!viewer.open) viewer.showModal();
@@ -107,6 +111,10 @@ const route = stops.map(([x,y,...ids],i) => {
     const label = document.createElement('span');
     label.textContent = dog.city;
     button.append(label);
+    const city = document.createElement('button');
+    city.textContent = dog.city;
+    city.onclick = () => show(homes,homes.indexOf(dog));
+    $('.cities').append(city);
   }
   button.onclick = () => show(homes,homes.indexOf(dog));
   $('.stations').append(button);
@@ -114,18 +122,24 @@ const route = stops.map(([x,y,...ids],i) => {
   const [a,b] = stops[i-1], [c,d] = stops[i-2] || stops[0], [f,g] = stops[i+1] || stops[i];
   return 'C'+[a+(x-c)*.18,b+(y-d)*.18,x-(f-a)*.18,y-(g-b)*.18,x,y].join(' ');
 });
-path.setAttribute('d',route.join(' '));
+all('.rail > path').forEach(line => line.setAttribute('d',route.join(' ')));
 const length = path.getTotalLength(), pause = $('[data-pause]'), zoom = $('[data-zoom]');
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
-let paused = preference.matches, visible = false, previous = 0, distance = length * .41, sign = 1, frame;
+let paused = preference.matches, visible = false, previous = 0, distance = length * .41, sign = 1, direction = 1, frame;
 function move() {
   const p = path.getPointAtLength(distance);
   const ahead = path.getPointAtLength(Math.min(length,distance+2));
-  if(Math.abs(ahead.x-p.x)>.15) sign = ahead.x>p.x ? 1 : -1;
-  train.setAttribute('transform','translate('+p.x+' '+(p.y-5)+') scale('+sign+' 1)');
+  if(Math.abs(ahead.x-p.x)>.15) sign = (ahead.x>p.x ? 1 : -1) * direction;
+  const scale = land.offsetWidth < 650 ? 1.65 : 1;
+  const lift = scale * 5;
+  train.setAttribute('transform','translate('+p.x+' '+(p.y-lift)+') scale('+(scale*sign)+' '+scale+')');
 }
 function tick(time) {
-  if (previous) distance = (distance + Math.min(time-previous,80)*.022) % length;
+  if (previous) distance += direction * Math.min(time-previous,80)*.022;
+  if (distance >= length || distance <= 0) {
+    distance = Math.min(length,Math.max(0,distance));
+    direction *= -1;
+  }
   previous = time;
   move();
   frame = requestAnimationFrame(tick);
@@ -138,6 +152,7 @@ function play() {
   land.classList.toggle('moving',moving);
   if (moving) frame = requestAnimationFrame(tick);
 }
+new ResizeObserver(move).observe(land);
 move();
 pause.onclick = () => { paused = !paused; play(); };
 preference.addEventListener('change', () => {paused = preference.matches; play();});
@@ -148,6 +163,6 @@ document.addEventListener('visibilitychange',play);
 zoom.onclick = () => {
   const centre = (stage.scrollLeft + stage.clientWidth/2)/land.offsetWidth;
   const large = land.classList.toggle('large');
-  zoom.textContent = large ? 'Уменьшить карту' : 'Увеличить карту';
-  stage.scrollLeft = centre * land.offsetWidth - stage.clientWidth/2;
+  zoom.textContent = large ? 'Вся карта' : 'Увеличить карту';
+  stage.scrollLeft = large && stage.clientWidth < 740 ? 0 : centre * land.offsetWidth - stage.clientWidth/2;
 };
