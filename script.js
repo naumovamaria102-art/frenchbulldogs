@@ -1,164 +1,153 @@
 const assetPrefix = document.body.dataset.assetPrefix || 'assets/';
 
 const graduates = [
-  { id: 'amelishka', name: 'Амелишка', city: null, image: 'amelishka.jpg', x: 9.6, y: 62.5 },
-  { id: 'archi', name: 'Арчи', city: null, image: 'archi.jpg', x: 16.6, y: 64.4 },
-  { id: 'buddy', name: 'Бадди', city: 'Кемерово', image: 'buddy.jpg', x: 40, y: 59 },
-  { id: 'brungilda', name: 'Брунгильда', city: 'Москва', image: 'brungilda.jpg', x: 12.7, y: 57 },
-  { id: 'bruce', name: 'Брюс', city: null, image: 'bruce.jpg', x: 20, y: 63 },
-  { id: 'busya', name: 'Буся', city: null, image: 'busya.jpg', x: 33.8, y: 61.3 },
-  { id: 'grantic-nikel', name: 'Грантик и Никель', city: 'Мурманская область', image: 'grantic-nikel.jpg', x: 10.7, y: 29.8 },
-  { id: 'juna', name: 'Джуна', city: null, image: 'juna.jpg', x: 59, y: 57 },
-  { id: 'zaychik', name: 'Зайчик', city: null, image: 'zaychik.jpg', x: 30, y: 62 },
-  { id: 'ivory', name: 'Иворь', city: null, image: 'ivory.jpg', x: 47, y: 56 },
-  { id: 'lana', name: 'Лана', city: null, image: 'lana.jpg', x: 22, y: 56 },
-  { id: 'magic', name: 'Магия', city: null, image: 'magic.jpg', x: 10.4, y: 52 },
-  { id: 'mona', name: 'Мона', city: 'Мурманская область', image: 'mona.jpg', x: 12, y: 32.2 },
-  { id: 'ersinda', name: 'Эрсинда', city: 'Москва', image: 'ersinda.jpg', x: 15.2, y: 60.1 },
-  { id: 'nikka', name: 'Никка', city: null, image: 'nikka.jpg', x: 56, y: 61 },
-  { id: 'nyusya', name: 'Нюся', city: null, image: 'nyusya.jpg', x: 25, y: 53 },
-  { id: 'oskar-larry', name: 'Оскар и Ларри', city: 'Екатеринбург', image: 'oskar-larry.jpg', x: 26, y: 58.2 },
-  { id: 'persik', name: 'Персик', city: null, image: 'persik.jpg', x: 65, y: 56 },
-  { id: 'sapphire', name: 'Сапфир', city: null, image: 'sapphire.jpg', x: 73, y: 60 },
-  { id: 'svipi', name: 'Свипи', city: null, image: 'svipi.jpg', x: 51, y: 48 },
-  { id: 'teodor', name: 'Теодор', city: null, image: 'teodor.jpg', x: 33.5, y: 65.5 },
-  { id: 'teddy', name: 'Тэдди', city: null, image: 'teddy.jpg', x: 18, y: 60.2 },
-  { id: 'teffi', name: 'Тэффи', city: null, image: 'teffi.jpg', x: 50, y: 41 },
-  { id: 'khan', name: 'Хан', city: null, image: 'khan.jpg', x: 27, y: 63.8 },
-  { id: 'sheldon', name: 'Шелдон', city: null, image: 'sheldon.jpg', x: 81, y: 57 },
-  { id: 'sherliz', name: 'Шерлиз', city: null, image: 'sherliz.jpg', x: 37, y: 54.7 }
+  { id: 'amelishka', name: 'Амелишка', city: null, image: 'amelishka.jpg' },
+  { id: 'archi', name: 'Арчи', city: null, image: 'archi.jpg' },
+  { id: 'buddy', name: 'Бадди', city: 'Кемерово', image: 'buddy.jpg' },
+  { id: 'brungilda', name: 'Брунгильда', city: 'Москва', image: 'brungilda.jpg' },
+  { id: 'bruce', name: 'Брюс', city: null, image: 'bruce.jpg' },
+  { id: 'busya', name: 'Буся', city: null, image: 'busya.jpg' },
+  { id: 'grantic-nikel', name: 'Грантик и Никель', city: 'Мурманская область', image: 'grantic-nikel.jpg' },
+  { id: 'juna', name: 'Джуна', city: null, image: 'juna.jpg' },
+  { id: 'zaychik', name: 'Зайчик', city: null, image: 'zaychik.jpg' },
+  { id: 'ivory', name: 'Иворь', city: null, image: 'ivory.jpg' },
+  { id: 'lana', name: 'Лана', city: null, image: 'lana.jpg' },
+  { id: 'magic', name: 'Магия', city: null, image: 'magic.jpg' },
+  { id: 'mona', name: 'Мона', city: 'Мурманская область', image: 'mona.jpg' },
+  { id: 'ersinda', name: 'Эрсинда', city: 'Москва', image: 'ersinda.jpg' },
+  { id: 'nikka', name: 'Никка', city: null, image: 'nikka.jpg' },
+  { id: 'nyusya', name: 'Нюся', city: null, image: 'nyusya.jpg' },
+  { id: 'oskar-larry', name: 'Оскар и Ларри', city: 'Екатеринбург', image: 'oskar-larry.jpg' },
+  { id: 'persik', name: 'Персик', city: null, image: 'persik.jpg' },
+  { id: 'sapphire', name: 'Сапфир', city: null, image: 'sapphire.jpg' },
+  { id: 'svipi', name: 'Свипи', city: null, image: 'svipi.jpg' },
+  { id: 'teodor', name: 'Теодор', city: null, image: 'teodor.jpg' },
+  { id: 'teddy', name: 'Тэдди', city: null, image: 'teddy.jpg' },
+  { id: 'teffi', name: 'Тэффи', city: null, image: 'teffi.jpg' },
+  { id: 'khan', name: 'Хан', city: null, image: 'khan.jpg' },
+  { id: 'sheldon', name: 'Шелдон', city: null, image: 'sheldon.jpg' },
+  { id: 'sherliz', name: 'Шерлиз', city: null, image: 'sherliz.jpg' }
 ];
 
-const clusters = [
-  { id: 'north', title: 'Выпускники на севере', x: 11, y: 31, ids: ['grantic-nikel', 'mona'] },
-  { id: 'west', title: 'Выпускники на западе карты', x: 12, y: 58, ids: ['amelishka', 'archi', 'brungilda', 'ersinda', 'magic'] },
-  { id: 'central', title: 'Выпускники в центральной части карты', x: 26, y: 65, ids: ['bruce', 'teddy', 'khan', 'lana', 'nyusya', 'oskar-larry', 'zaychik', 'teodor'] },
-  { id: 'siberia', title: 'Выпускники в Сибири', x: 40, y: 57, ids: ['busya', 'sherliz', 'buddy'] },
-  { id: 'middle', title: 'Выпускники на маршруте', x: 55, y: 46, ids: ['teffi', 'svipi', 'nikka', 'juna', 'ivory'] },
-  { id: 'east', title: 'Выпускники на востоке', x: 76, y: 58, ids: ['persik', 'sapphire', 'sheldon'] }
+// Each unnamed stop is a spot on a schematic route, not a reported address.
+const stops = [
+  [135,354,0],[171,306,1],[214,252,3,13],[267,204,4],[306,162,5],
+  [348,117,6,12],[373,193,7],[326,235,8],[290,298,9],[365,351,16],
+  [414,300,10],[466,347,11],[492,408,14],[543,437,2],[570,369,15],
+  [624,322,17],[686,380,18],[753,414,19],[796,345,20],[738,286,21],
+  [804,234,22],[869,290,23],[924,229,24],[966,150,25]
 ];
-
-const byId = new Map(graduates.map((graduate) => [graduate.id, graduate]));
-const points = document.getElementById('map-points');
-const mapClusters = document.getElementById('map-clusters');
-const graduateDialog = document.getElementById('graduate-dialog');
-const graduateImage = document.getElementById('graduate-image');
-const graduateName = document.getElementById('graduate-name');
-const graduateCity = document.getElementById('graduate-city');
-const graduatePicker = document.getElementById('graduate-picker');
-const pickerTitle = document.getElementById('picker-title');
-const pickerCopy = document.getElementById('picker-copy');
-const graduateRail = document.getElementById('graduate-rail');
-const contactSheet = document.getElementById('contact-sheet');
-const navShell = document.querySelector('.nav-shell');
-const menuToggle = document.querySelector('[data-menu-toggle]');
-
-const graduatePhoto = (graduate) => `${assetPrefix}graduates/${graduate.image}`;
-const countWord = (count) => `${count} ${count === 1 ? 'выпускник' : count < 5 ? 'выпускника' : 'выпускников'}`;
-
-function closeMenu() {
-  if (!navShell || !menuToggle) return;
-  navShell.classList.remove('nav-open');
-  menuToggle.setAttribute('aria-expanded', 'false');
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const nav = $('header');
+const menu = $('.menu');
+function toggleMenu(show) {
+  nav.classList.toggle('expanded', show);
+  menu.setAttribute('aria-expanded', String(show));
+  menu.textContent = show ? 'Закрыть' : 'Меню';
 }
-
-function openGraduate(id) {
-  const graduate = byId.get(id);
-  if (!graduate || !graduateDialog || !graduateImage || !graduateName || !graduateCity) return;
-
-  graduateImage.src = graduatePhoto(graduate);
-  graduateImage.alt = `${graduate.name}, выпускник питомника`;
-  graduateName.textContent = graduate.name;
-  graduateCity.textContent = graduate.city || '';
-  graduateCity.hidden = !graduate.city;
-
-  if (!graduateDialog.open) graduateDialog.showModal();
+menu.onclick = () => toggleMenu(!nav.classList.contains('expanded'));
+document.addEventListener('click', event => {
+  if (event.target !== menu) toggleMenu(false);
+});
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape' && nav.classList.contains('expanded')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+all('[data-contact]').forEach(button => button.onclick = () => $('#contact-sheet').showModal());
+all('dialog').forEach(dialog => {
+  dialog.querySelector('.close').onclick = () => dialog.close();
+  dialog.onclick = e => {
+    const rect = dialog.getBoundingClientRect();
+    if(e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) dialog.close();
+  };
+});
+const viewer = $('#viewer');
+const photo = $('.picture img');
+const album = all('[data-photo]').map(button => ({
+  name:button.querySelector('img').alt, src:button.querySelector('img').src
+}));
+const homes = stops.flatMap(stop => stop.slice(2).map(i => graduates[i]));
+let gallery, current;
+function show(items, index) {
+  gallery = items;
+  current = (index + gallery.length) % gallery.length;
+  const item = gallery[current];
+  photo.alt = item.name;
+  photo.src = item.src || assetPrefix + 'graduates/' + item.image;
+  $('#name').textContent = item.name;
+  $('#city').textContent = item.city || (item.src ? 'Из архива питомника' : '');
+  if (!viewer.open) viewer.showModal();
 }
-
-function openPicker(cluster) {
-  if (!graduatePicker || !pickerTitle || !pickerCopy || !graduateRail) return;
-
-  pickerTitle.textContent = cluster.title;
-  pickerCopy.textContent = `Здесь ${countWord(cluster.ids.length)}. Выберите фотографию, чтобы познакомиться.`;
-  graduateRail.replaceChildren();
-
-  cluster.ids.forEach((id) => {
-    const graduate = byId.get(id);
-    if (!graduate) return;
-    const button = document.createElement('button');
-    const image = document.createElement('img');
-    const name = document.createElement('span');
-    const location = document.createElement('small');
-
-    button.type = 'button';
-    button.className = 'graduate-choice';
-    button.setAttribute('aria-label', `Открыть выпускника: ${graduate.name}`);
-    image.src = graduatePhoto(graduate);
-    image.alt = '';
-    image.width = 320;
-    image.height = 320;
-    name.textContent = graduate.name;
-    location.textContent = graduate.city || 'Выпускник питомника';
-    button.append(image, name, location);
-    button.addEventListener('click', () => {
-      graduatePicker.close();
-      window.requestAnimationFrame(() => openGraduate(graduate.id));
-    });
-    graduateRail.append(button);
-  });
-
-  if (!graduatePicker.open) graduatePicker.showModal();
+all('[data-photo]').forEach((btn, i) => btn.onclick = () => show(album,i));
+all('[data-step]').forEach(btn => btn.onclick = () => show(gallery,current+Number(btn.dataset.step)));
+viewer.onkeydown = event => {
+  if(event.key === 'ArrowLeft' || event.key === 'ArrowRight') show(gallery,current+(event.key === 'ArrowLeft' ? -1 : 1));
+};
+let startX;
+viewer.addEventListener('touchstart', e => { startX = e.touches[0].clientX; },{passive:true});
+viewer.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX-startX;
+  if (Math.abs(dx)>55) show(gallery,current-Math.sign(dx));
+},{passive:true});
+$('[data-browse]').onclick = () => show(homes,0);
+const stage = $('.pan'), land = $('.land'), path = $('#track'), train = $('#locomotive');
+const route = stops.map(([x,y,...ids],i) => {
+  const button = document.createElement('button');
+  const dog = graduates[ids[0]];
+  button.type = 'button';
+  button.className = 'stop';
+  button.style.left = x/12+'%';
+  button.style.top = y/6+'%';
+  button.setAttribute('aria-label',[dog.city,...ids.map(id=>graduates[id].name)].filter(Boolean).join(', '));
+  if (dog.city) {
+    button.classList.add('named');
+    const label = document.createElement('span');
+    label.textContent = dog.city;
+    button.append(label);
+  }
+  button.onclick = () => show(homes,homes.indexOf(dog));
+  $('.stations').append(button);
+  if (!i) return 'M'+x+' '+y;
+  const [a,b] = stops[i-1], [c,d] = stops[i-2] || stops[0], [f,g] = stops[i+1] || stops[i];
+  return 'C'+[a+(x-c)*.18,b+(y-d)*.18,x-(f-a)*.18,y-(g-b)*.18,x,y].join(' ');
+});
+path.setAttribute('d',route.join(' '));
+const length = path.getTotalLength(), pause = $('[data-pause]'), zoom = $('[data-zoom]');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = preference.matches, visible = false, previous = 0, distance = length * .41, sign = 1, frame;
+function move() {
+  const p = path.getPointAtLength(distance);
+  const ahead = path.getPointAtLength(Math.min(length,distance+2));
+  if(Math.abs(ahead.x-p.x)>.15) sign = ahead.x>p.x ? 1 : -1;
+  train.setAttribute('transform','translate('+p.x+' '+(p.y-5)+') scale('+sign+' 1)');
 }
-
-if (points && mapClusters) {
-  graduates.forEach((graduate) => {
-    const point = document.createElement('button');
-    point.type = 'button';
-    point.className = 'graduate-point';
-    point.style.setProperty('--x', `${graduate.x}%`);
-    point.style.setProperty('--y', `${graduate.y}%`);
-    point.setAttribute('aria-label', `Открыть фотографию: ${graduate.name}${graduate.city ? `, ${graduate.city}` : ''}`);
-    point.addEventListener('click', () => openGraduate(graduate.id));
-    points.append(point);
-  });
-
-  clusters.forEach((cluster) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'map-cluster';
-    button.style.setProperty('--x', `${cluster.x}%`);
-    button.style.setProperty('--y', `${cluster.y}%`);
-    button.setAttribute('aria-label', `Открыть: ${cluster.title}, ${countWord(cluster.ids.length)}`);
-    button.textContent = cluster.ids.length;
-    button.addEventListener('click', () => openPicker(cluster));
-    mapClusters.append(button);
-  });
+function tick(time) {
+  if (previous) distance = (distance + Math.min(time-previous,80)*.022) % length;
+  previous = time;
+  move();
+  frame = requestAnimationFrame(tick);
 }
-
-document.querySelectorAll('[data-contact-sheet]').forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    if (contactSheet && !contactSheet.open) contactSheet.showModal();
-  });
-});
-
-document.querySelectorAll('[data-dialog-close]').forEach((button) => {
-  button.addEventListener('click', () => graduateDialog?.close());
-});
-document.querySelectorAll('[data-picker-close]').forEach((button) => {
-  button.addEventListener('click', () => graduatePicker?.close());
-});
-document.querySelectorAll('[data-contact-close]').forEach((button) => {
-  button.addEventListener('click', () => contactSheet?.close());
-});
-
-[graduateDialog, graduatePicker, contactSheet].forEach((dialog) => {
-  dialog?.addEventListener('click', (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-});
-
-menuToggle?.addEventListener('click', () => {
-  const isOpen = navShell?.classList.toggle('nav-open');
-  menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
-});
-document.querySelectorAll('nav a').forEach((link) => link.addEventListener('click', closeMenu));
+function play() {
+  cancelAnimationFrame(frame);
+  previous = 0;
+  pause.textContent = paused ? 'Запустить поезд' : 'Остановить поезд';
+  const moving = visible && !paused && !document.hidden && !$('dialog[open]');
+  land.classList.toggle('moving',moving);
+  if (moving) frame = requestAnimationFrame(tick);
+}
+move();
+pause.onclick = () => { paused = !paused; play(); };
+preference.addEventListener('change', () => {paused = preference.matches; play();});
+new IntersectionObserver(entries => {visible = entries[0].isIntersecting; play();}).observe(stage);
+const dialogState = new MutationObserver(play);
+all('dialog').forEach(d => dialogState.observe(d,{attributes:true,attributeFilter:['open']}));
+document.addEventListener('visibilitychange',play);
+zoom.onclick = () => {
+  const centre = (stage.scrollLeft + stage.clientWidth/2)/land.offsetWidth;
+  const large = land.classList.toggle('large');
+  zoom.textContent = large ? 'Уменьшить карту' : 'Увеличить карту';
+  stage.scrollLeft = centre * land.offsetWidth - stage.clientWidth/2;
+};
